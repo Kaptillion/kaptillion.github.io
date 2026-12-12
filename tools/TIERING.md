@@ -1,8 +1,8 @@
 # How to pick prompts and tier answers
 
-These rules keep Kryptillion as hard as Krillion. The weekly update follows them for every new issue.
+These rules keep Kaptillion as hard as Krillion. The weekly update follows them for every new issue.
 
-Krillion's scale has a 15-point "Too Clever" tier for the answer that feels unusual but is a predictable clever choice. Kryptillion's 15-point tier does the same job. Most of the difficulty comes from that trap and from strict tiering, not from small answer pools.
+Krillion's scale has a 15-point "Too Clever" tier for the answer that feels unusual but is a predictable clever choice. Kaptillion's 15-point tier does the same job. Most of the difficulty comes from that trap and from strict tiering, not from small answer pools.
 
 ## Prompts
 
@@ -26,9 +26,9 @@ Krillion's scale has a 15-point "Too Clever" tier for the answer that feels unus
 | D-Lister (b) | 30 | Supporting roles in movies, shows, cartoons and games, plus characters any regular reader knows. |
 | Mint Condition (c) | 60 | Comics-first characters with real runs that dedicated readers know. One-episode TV versions also land here. |
 | First Issue (d) | 85 | Comics only, few appearances, no adaptations. |
-| 1 in Kryptillion (g) | 100 | Exactly one per prompt. The single most obscure valid answer. |
+| 1 in Kaptillion (g) | 100 | Exactly one per prompt. The single most obscure valid answer. |
 
-## Rules for the 1 in Kryptillion answer
+## Rules for the 1 in Kaptillion answer
 
 - It must be on the source list, so it is provably valid.
 - It must have very few appearances, ideally one or two stories.
@@ -37,4 +37,4 @@ Krillion's scale has a 15-point "Too Clever" tier for the answer that feels unus
 
 ## Before publishing
 
-Run `node tools/build.js`. It checks seven prompts per day, at least 100 answers per prompt, exactly one 1 in Kryptillion answer per prompt, no name collisions between answers, and no reused prompts.
+Run `node tools/build.js`. It checks seven prompts per day, at least 100 answers per prompt, exactly one 1 in Kaptillion answer per prompt, no name collisions between answers, and no reused prompts.
