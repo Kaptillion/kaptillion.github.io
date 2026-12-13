@@ -493,47 +493,82 @@ button{cursor:pointer}
 .burst span{font-weight:800;font-size:clamp(14px,1.5vw,17px);margin-top:4px}
 .ish-top .rank{font-family:var(--display);font-weight:800;font-size:clamp(27px,3.4vw,42px);line-height:1;margin:0 0 6px;text-wrap:balance}
 .ish-top .sub{margin:0;font-size:15px;color:var(--muted)}
-.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
-.pn{position:relative;display:flex;flex-direction:column;margin:0;border:3px solid var(--ink);background:var(--paper);min-width:0}
-.pn:nth-child(3n+1){grid-column:span 2}
-.pn .pic{position:relative;flex:0 0 auto;height:92px;overflow:hidden;border-bottom:3px solid var(--ink)}
-.pn:nth-child(3n+1) .pic{height:104px}
-.pn .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-/* The prompt number leads each panel: a yellow tab in the top corner, like the issue number up top */
-.pn .no{
-  position:absolute;left:0;top:0;min-width:46px;padding:4px 10px 3px;background:var(--yellow);
-  border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);
-  font-family:var(--display);font-style:italic;font-weight:900;font-size:34px;line-height:.9;text-align:center
-}
-.pn figcaption{flex:1;display:flex;flex-direction:column;padding:8px 10px 9px}
-.pn .q{display:block;font-size:14px;line-height:1.25;font-weight:500;color:var(--ink-2);margin:0 0 3px}
-.pn .a{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.2vw,27px);line-height:1.02;overflow-wrap:anywhere}
-.pn .tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:var(--muted)}
-/* Points are lettered like a comic sound effect: a bright fill, an ink outline and an ink drop shadow, so even pale colors
-   stand off the white page. Colors climb the same ladder as the share squares: white, green, blue, purple, orange, rainbow. */
-.pn .tr b{
-  font-family:var(--display);font-style:italic;font-weight:900;font-size:25px;line-height:1;letter-spacing:.01em;padding-right:2px;
-  color:var(--pt,#fff);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;filter:drop-shadow(2px 2px 0 var(--ink))
-}
-.pn .tr span{color:var(--ptn,var(--muted))}
+/* Points lettered like a comic sound effect use these tier fills (white, green, blue, purple, orange) */
 .k-a{--pt:#f4f5fa}
 .k-t{--pt:#3ddc84;--ptn:#11804a}
 .k-b{--pt:#4c95ff;--ptn:#1f5ccc}
 .k-c{--pt:#b866ff;--ptn:#7a2cc8}
 .k-d{--pt:#ff8a1c;--ptn:#bd5200}
-.pn .tr.k-g b{background:linear-gradient(115deg,#ffd400,#ff7ac6,#7fe0ff,#b9ff9e,#ffd400);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 3.5s linear infinite}
-.pn .tr .foil{color:var(--ink);border:1.5px solid var(--ink);padding:0 5px}
-.pn.miss .a{color:var(--muted)}
-.pn .tr.k-x b{color:var(--muted);-webkit-text-stroke:0;filter:none}
-.pn.miss .pic img{filter:grayscale(.6) brightness(.8)}
+/* The finished issue fits one screen, so it can be screenshotted whole. A dive map shows how deep each answer went:
+   the seven depths are the panels you fell through, faded back like a print, each labeled in its tier color, and a hero
+   outlined in that color drops into place for every prompt. Under it, a contents page lists prompt, answer and points. */
+.stage.res{padding:10px 12px 14px;min-height:0}
+body:has(#screen.res) #hero{visibility:hidden}
+.card.ish.dm{max-width:720px;display:flex;flex-direction:column;height:calc(100vh - var(--mh,70px) - 24px);height:calc(100dvh - var(--mh,70px) - 24px);min-height:500px;padding:10px 10px 12px;
+  background:radial-gradient(circle,rgba(22,26,51,.085) 1.15px,transparent 1.6px) 0 0/7px 7px,radial-gradient(circle,rgba(22,26,51,.085) 1.15px,transparent 1.6px) 3.5px 3.5px/7px 7px,var(--paper)}
+.dm .ish-top{margin:0 0 6px;gap:10px}
+.dm .burst{width:clamp(84px,11.5vh,116px);margin:-4px 0 -4px -2px}
+.dm .burst b{font-size:clamp(30px,4.1vh,42px)}
+.dm .burst span{font-size:clamp(11px,1.5vh,15px);margin-top:2px}
+.dm .ish-top .rank{font-size:clamp(26px,3.6vh,36px);margin:0 0 3px}
+.dm .ish-top .sub{font-size:13px}
+.dk-x{--lc:#c9ccd8}.dk-a{--lc:#f4f5fa}.dk-t{--lc:#3ddc84}.dk-b{--lc:#4c95ff}.dk-c{--lc:#b866ff}.dk-d{--lc:#ff8a1c}
+.dk-g{--lc:linear-gradient(115deg,#ffd400,#ff7ac6,#7fe0ff,#b9ff9e,#ffd400)}
+.dm-map{position:relative;flex:1 1 0;min-height:0;display:flex;flex-direction:column;container-type:size;--hd:30px;--bw:3px;--lw:88px}
+.dm-hdr{flex:0 0 var(--hd)}
+.dm-fr{flex:1;display:flex;flex-direction:column;gap:1.5px;border:var(--bw) solid var(--ink);background:var(--ink);overflow:hidden}
+.dm-row{flex:1;display:flex;min-height:0;background:#fff}
+.dm-lb{flex:0 0 var(--lw);border-right:2px solid var(--ink);display:flex;flex-direction:column;justify-content:center;padding:0 6px;line-height:1;background:var(--lc)}
+.dm-lb b{font-family:var(--display);font-weight:800;font-size:12px;color:var(--ink);white-space:nowrap}
+.dm-lb i{font-style:italic;font-family:var(--display);font-weight:900;font-size:17px;margin-top:1px;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;filter:drop-shadow(2px 2px 0 var(--ink))}
+.dm-bd{position:relative;flex:1;overflow:hidden}
+.dm-bd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.dm-row.dk-x .dm-bd img{opacity:.3}
+/* numbers, lines and heroes are placed from the map's own size, so they stay put however the screen changes */
+.dm-ov{position:absolute;inset:0;pointer-events:none;
+  --ih:calc(100cqh - var(--hd) - 2 * var(--bw));--iw:calc(100cqw - 2 * var(--bw));
+  --rh:calc((var(--ih) - 9px) / 7);--cw:calc((var(--iw) - var(--lw)) / 7);--h:min(calc(var(--rh) * .86),calc(var(--cw) * 1.16))}
+.dm-ov>*{position:absolute;--cx:calc(var(--bw) + var(--lw) + var(--cw) * (var(--i) + .5));--cy:calc(var(--hd) + var(--bw) + var(--d) * (var(--rh) + 1.5px) + var(--rh) / 2)}
+.dm-no{left:var(--cx);top:2px;transform:translateX(-50%);background:var(--yellow);border:2px solid var(--ink);font-family:var(--display);font-style:italic;font-weight:900;font-size:19px;line-height:.9;padding:3px 5px 2px;min-width:24px;text-align:center}
+.dm-ln{left:var(--cx);top:calc(var(--hd) + var(--bw));width:0;height:calc(var(--cy) - var(--hd) - var(--bw) - var(--h) * .3);border-left:2px solid rgba(22,26,51,.5);margin-left:-1px;transform-origin:top}
+.dm-st{left:var(--cx);top:var(--cy);height:var(--h);width:calc(var(--h) * 560 / 590);transform:translate(-50%,-50%);z-index:1;
+  filter:drop-shadow(1px 0 0 var(--ink)) drop-shadow(-1px 0 0 var(--ink)) drop-shadow(0 1px 0 var(--ink)) drop-shadow(0 -1px 0 var(--ink))}
+.dm-st span{position:absolute;inset:0;background:var(--lc);-webkit-mask:url(art/hero.webp) center/100% 100% no-repeat;mask:url(art/hero.webp) center/100% 100% no-repeat}
+.dm-st span:nth-child(1){transform:translate(2px,0)}.dm-st span:nth-child(2){transform:translate(-2px,0)}.dm-st span:nth-child(3){transform:translate(0,2px)}.dm-st span:nth-child(4){transform:translate(0,-2px)}
+.dm-st span:nth-child(5){transform:translate(1.4px,1.4px)}.dm-st span:nth-child(6){transform:translate(-1.4px,1.4px)}.dm-st span:nth-child(7){transform:translate(1.4px,-1.4px)}.dm-st span:nth-child(8){transform:translate(-1.4px,-1.4px)}
+.dm-st img{position:relative;display:block;width:100%;height:100%}
+.dm-st.dk-x{opacity:.6}.dm-st.dk-x img{filter:grayscale(1)}
+/* contents page: number, prompt, a dotted leader, the answer and its points in the tier color */
+.dm-toc{margin:9px 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.dm-tr{display:flex;align-items:center;height:28px;border-bottom:1px solid var(--rule)}
+.dm-n{flex:0 0 22px;font-family:var(--display);font-style:italic;font-weight:900;font-size:18px;color:var(--ink)}
+.dm-q{flex:0 1 auto;min-width:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-ld{flex:1 1 14px;min-width:14px;align-self:center;margin:6px 7px 0;border-bottom:2px dotted #b9bdcc}
+.dm-a{flex:0 0 auto;max-width:48%;font-family:var(--display);font-weight:800;font-size:17px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-tr.dk-x .dm-a{color:var(--muted)}
+.dm-p{flex:0 0 42px;height:21px;margin-left:8px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--ink);background:var(--lc);
+  font-family:var(--display);font-style:italic;font-weight:900;font-size:15px;color:#fff;-webkit-text-stroke:1.4px var(--ink);paint-order:stroke fill}
+.dm .ish-foot{margin-top:10px;flex-wrap:nowrap}
+.dm .ish-foot .cta{font-size:20px;padding:6px 22px 7px}
+.dm .ish-foot .next{font-size:16px}
+.card.ish.dm .flash{position:absolute;right:14px;bottom:62px;margin:0;z-index:6;background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:4px 9px}
+@media (max-height:720px){
+  .dm-lb b{font-size:11px}.dm-lb i{font-size:14.5px;margin-top:0}
+  .dm-tr{height:25px}.dm-a{font-size:16px}.dm-q{font-size:11.5px}
+}
+/* very short screens (small iPhones with the browser bars showing): tier name and points share one line, the list tightens */
+@container (max-height:290px){
+  .dm-lb{flex-direction:row;align-items:center;justify-content:space-between;gap:2px;padding:0 4px 0 5px}
+  .dm-lb b{font-size:9.5px}.dm-lb i{font-size:11.5px;margin:0;-webkit-text-stroke:1.5px var(--ink);filter:drop-shadow(1px 1px 0 var(--ink))}
+}
+@media (max-height:620px){.dm-tr{height:22px}.dm-a{font-size:15px}.dm-q{font-size:11px}.dm-n{font-size:16px}.dm-p{height:19px;font-size:13.5px}.dm .ish-foot{margin-top:8px}}
+/* phones held sideways can't fit it on one screen, so the card grows and scrolls with a full-size map */
+@media (min-width:640px) and (max-height:520px){.card.ish.dm{height:auto;min-height:0;max-width:640px}.dm-map{flex:none;height:340px}}
 @media (min-width:700px){
-  .pg{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-  .pn,.pn:nth-child(3n+1){grid-column:span 2}
-  .pn:nth-child(4),.pn:nth-child(5){grid-column:span 3}
-  .pn:nth-child(7){grid-column:span 4}
-  .pn .pic,.pn:nth-child(3n+1) .pic{height:128px}
-  .pn .no{font-size:40px;min-width:54px}
-  .pn .q{font-size:15px}
+  .dm-map{--lw:112px}
+  .dm-lb{padding:0 9px}.dm-lb b{font-size:14px}.dm-lb i{font-size:20px}
+  .dm-no{font-size:21px}
+  .dm-tr{height:30px}.dm-q{font-size:14px}.dm-a{font-size:19px}.dm-n{font-size:20px;flex-basis:26px}.dm-p{flex-basis:48px;height:23px;font-size:16px}
 }
 .ish-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 18px;margin-top:clamp(14px,2vw,20px)}
 .ish-foot .cta{margin:0}
@@ -1647,22 +1682,30 @@ function showResults(idx,set,results,archive,turn){
   showProg(false); screen.className="stage"; resetWorld(); scrollTo(0,0);
   const score=results.reduce((s,r)=>s+r.pts,0);
   const tierOf=k=>k==="x"?MISS:TIERS[k];
-  const seen={};
-  const panels=set.map((P,k)=>{ const r=results[k]||{tier:"x",pts:0}, T=tierOf(r.tier), miss=r.tier==="x", key=miss?"x":r.tier, n=seen[key]=(seen[key]||0)+1;
-    return `<figure class="pn${miss?" miss":""}" aria-label="Prompt ${k+1}"><div class="pic"><img src="${ART}${PIC[key][0]}.webp" alt="" decoding="async" style="${picStyle(key,n-1)}"><span class="no">${k+1}</span></div>
-      <figcaption><span class="q">${esc(shortPrompt(P.prompt))}</span><span class="a">${esc(r.display||"No answer")}</span>
-      <span class="tr k-${r.tier}"><b>+${T.pts}</b><span${r.tier==="g"?' class="foil"':""}>${T.name}</span></span></figcaption></figure>`; }).join("");
-  screen.innerHTML=`<div class="card ish${turn?"":" in"}">
+  /* each answer's depth: 0 is a miss up in the sky, then Mainstream down to 1 in Kaptillion */
+  const ans=set.map((P,k)=>{ const r=results[k]||{tier:"x",pts:0}, key=r.tier==="x"||!TIERS[r.tier]?"x":r.tier;
+    return {P,r,key,T:tierOf(key),d:key==="x"?0:TIER_ORDER.indexOf(key)+1}; });
+  const DEPTHS=["x",...TIER_ORDER], FOCUS={x:30,a:62,t:48,b:58,c:62,d:72,g:88};
+  const rows=DEPTHS.map(k=>`<div class="dm-row dk-${k}"><div class="dm-lb"><b>${k==="x"?"Missed":TIERS[k].name}</b><i>${k==="x"?"0":"+"+TIERS[k].pts}</i></div><div class="dm-bd"><img src="${ART}${PIC[k][0]}.webp" alt="" decoding="async" style="object-position:50% ${FOCUS[k]}%"></div></div>`).join("");
+  const marks=ans.map((x,k)=>`<span class="dm-no" style="--i:${k};--d:0">${k+1}</span>`
+    +(x.d?`<i class="dm-ln" style="--i:${k};--d:${x.d}"></i>`:"")
+    +`<div class="dm-st dk-${x.key}" style="--i:${k};--d:${x.d}">${"<span></span>".repeat(8)}<img src="${ART}hero.webp" alt=""></div>`).join("");
+  const list=ans.map((x,k)=>`<li class="dm-tr dk-${x.key}"><span class="dm-n">${k+1}</span><span class="dm-q">${esc(shortPrompt(x.P.prompt))}</span><span class="dm-ld"></span><span class="dm-a">${esc(x.r.display||"No answer")}</span><b class="dm-p">${x.key==="x"?"0":"+"+x.T.pts}</b></li>`).join("");
+  screen.className="stage res";
+  document.documentElement.style.setProperty("--mh",$(".mast").offsetHeight+"px");   /* the card is sized to the screen under the top bar */
+  screen.innerHTML=`<div class="card ish dm${turn?"":" in"}">
     <div class="ish-top">
       <div class="burst" role="img" aria-label="${score} of 700">${BURST}<b>${score}</b><span>of 700</span></div>
       <div><p class="rank">${rankFor(score)}</p><p class="sub">Issue No. ${idx+1}, ${fmtDate(dateForIdx(idx))}</p></div>
     </div>
-    <div class="pg">${panels}</div>
+    <div class="dm-map" aria-hidden="true"><div class="dm-hdr"></div><div class="dm-fr">${rows}</div><div class="dm-ov">${marks}</div></div>
+    <ol class="dm-toc">${list}</ol>
     <div class="ish-foot">
       <button class="cta" id="share">Share score</button>
       ${idx===todayIdx?`<p class="next" id="countdown"></p>`:""}
     </div>
     <div class="flash ok" id="flash" role="status"></div></div>`;
+  dropHeroes(screen.querySelector(".dm-ov"),turn?1250:300);
   if(turn) coverTurn(screen.querySelector(".card"),idx,results);
   $("#share").addEventListener("click",async()=>{
     const text=shareText(idx,results);
@@ -1675,6 +1718,21 @@ function showResults(idx,set,results,archive,turn){
     }
   });
   if(idx===todayIdx) countdown();
+}
+
+/* The heroes drop into their depths one after another, three a second, each line drawing down with its hero */
+function dropHeroes(ov,wait){
+  if(!ov||reduceMotion()) return;
+  const sts=[...ov.querySelectorAll(".dm-st")], lns={};
+  ov.querySelectorAll(".dm-ln").forEach(l=>lns[l.style.getPropertyValue("--i").trim()]=l);
+  const top=ov.querySelector(".dm-no").getBoundingClientRect().bottom;
+  sts.forEach((st,k)=>{
+    const ln=lns[String(k)], fall=Math.max(0,st.getBoundingClientRect().top-top), at=wait+k*333, base="translate(-50%,-50%)";
+    if(ln) ln.animate([{transform:"scaleY(0)"},{transform:"scaleY(1)"}],{duration:380,delay:at,easing:"cubic-bezier(.5,0,1,1)",fill:"backwards"});
+    if(st.classList.contains("dk-x")){ st.animate([{transform:`${base} scale(.4)`,opacity:0},{transform:`${base} scale(1.12)`,opacity:1,offset:.7},{transform:base,opacity:1}],{duration:300,delay:at,easing:"ease-out",fill:"backwards"}); return; }
+    st.animate([{transform:`${base} translateY(${-fall}px)`,opacity:0},{transform:`${base} translateY(${-fall*.85}px)`,opacity:1,offset:.12},{transform:`${base} scale(1.14,.86)`,offset:.82},{transform:base}],
+      {duration:470,delay:at,easing:"cubic-bezier(.45,0,.75,1)",fill:"backwards"});
+  });
 }
 
 let cdTimer=null;
