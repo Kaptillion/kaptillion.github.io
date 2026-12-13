@@ -961,7 +961,15 @@ const SND=(()=>{
     flip(){ noise({dur:.4,vol:.2,kind:"bandpass",f:500,f2:1800,q:1.6,attack:.05}); },
     hover(){ tone({f:660,type:"sine",dur:.22,vol:.16}); tone({f:990,type:"sine",t:.07,dur:.28,vol:.12}); },
     gem(){ [1047,1319,1568,2093,2637].forEach((f,i)=>tone({f,type:"triangle",t:i*.07,dur:.32,vol:.16})); },
-    rise(){ noise({dur:.6,vol:.2,kind:"bandpass",f:300,f2:1600,q:1.4,attack:.1}); }
+    rise(){ noise({dur:.6,vol:.2,kind:"bandpass",f:300,f2:1600,q:1.4,attack:.1}); },
+    /* end screen: each hero whistles down and lands with a soft thud, lower for deeper answers; a miss pops in */
+    live(){ const c=ready(); return !!c&&c.state==="running"; },
+    fall(t,d){ const k=Math.min(Math.max(d,1),6);
+      tone({f:1250,f2:780-k*80,type:"sine",t:t+.06,dur:.31,vol:.15,attack:.03});
+      tone({f:150-k*9,f2:58,type:"sine",t:t+.37,dur:.14,vol:.34,attack:.003});
+      noise({t:t+.37,dur:.06,vol:.05,kind:"lowpass",f:900,attack:.002}); },
+    pop(t){ tone({f:320,f2:560,type:"sine",t:t+.12,dur:.09,vol:.17,attack:.004}); },
+    glint(t){ [1568,2093,2637].forEach((f,i)=>tone({f,type:"triangle",t:t+.4+i*.06,dur:.22,vol:.1})); }
   };
 })();
 ["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>SND.unlock(),{once:true,capture:true}));
@@ -1725,9 +1733,12 @@ function dropHeroes(ov,wait){
   if(!ov||reduceMotion()) return;
   const sts=[...ov.querySelectorAll(".dm-st")], lns={};
   ov.querySelectorAll(".dm-ln").forEach(l=>lns[l.style.getPropertyValue("--i").trim()]=l);
-  const top=ov.querySelector(".dm-no").getBoundingClientRect().bottom;
+  const top=ov.querySelector(".dm-no").getBoundingClientRect().bottom, snd=SND.live();
   sts.forEach((st,k)=>{
     const ln=lns[String(k)], fall=Math.max(0,st.getBoundingClientRect().top-top), at=wait+k*333, base="translate(-50%,-50%)";
+    if(snd){ const t=at/1000;
+      if(st.classList.contains("dk-x")) SND.pop(t);
+      else { SND.fall(t,+st.style.getPropertyValue("--d")||1); if(st.classList.contains("dk-g")) SND.glint(t); } }
     if(ln) ln.animate([{transform:"scaleY(0)"},{transform:"scaleY(1)"}],{duration:380,delay:at,easing:"cubic-bezier(.5,0,1,1)",fill:"backwards"});
     if(st.classList.contains("dk-x")){ st.animate([{transform:`${base} scale(.4)`,opacity:0},{transform:`${base} scale(1.12)`,opacity:1,offset:.7},{transform:base,opacity:1}],{duration:300,delay:at,easing:"ease-out",fill:"backwards"}); return; }
     st.animate([{transform:`${base} translateY(${-fall}px)`,opacity:0},{transform:`${base} translateY(${-fall*.85}px)`,opacity:1,offset:.12},{transform:`${base} scale(1.14,.86)`,offset:.82},{transform:base}],
