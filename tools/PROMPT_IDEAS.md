@@ -147,3 +147,39 @@ Titles only, no answers. Before using one, check it isn't already in the `used` 
 - Name a Batman villain who debuted on screen or in a game rather than in the comics
 - Name a Marvel (Timely) hero from the 1940s Golden Age
 - Name a member of the Legion of Doom
+
+## More ideas (added December 2026)
+
+Not yet used as of Dec 29, 2026. Each looked likely to reach 100 answers from fetchable list pages.
+
+- Name a Marvel hero who debuted in the Silver Age (1961-1970)
+- Name a writer or artist who has worked on X-Men comics
+- Name a writer or artist who has worked on Wonder Woman comics
+- Name a writer or artist who has worked on Fantastic Four comics
+- Name a writer or artist who has worked on Green Lantern comics
+- Name a Marvel or DC character co-created by Chris Claremont
+- Name a Marvel or DC character co-created by Marv Wolfman
+- Name a Marvel or DC character co-created by Grant Morrison
+- Name a character from Secret Wars (the 1984 or 2015 comics)
+- Name a character from Final Crisis or Infinite Crisis (comics)
+- Name a character from DCeased (comics)
+- Name a character from Spider-Man and His Amazing Friends, Spider-Man Unlimited or Spider-Man: The New Animated Series
+- Name a character from Legion of Super Heroes (the 2006 cartoon)
+- Name a DC comic series from the Infinite Frontier or Dawn of DC eras (2021-2025)
+- Name a Marvel comic series from the All-New, All-Different Marvel era (2015-2018)
+- Name a Marvel or DC character whose codename starts with the letter K
+- Name a playable character in Marvel Contest of Champions
+
+## Harder than they look
+
+These fell short of 100 sourced answers in December 2026, mostly because the pages that would cover them (Wikipedia and Fandom category pages, many Fandom wikis) don't load for the research tools. Skip them unless a better source turns up.
+
+- Name an Asgardian (comics or screen)
+- Name a Marvel or DC character from the United Kingdom, Japan or Russia
+- Power or trait prompts (characters who can teleport, have ice powers, green skin, wings, are clones and so on)
+- Name a DC character co-created by Gardner Fox, or by Geoff Johns
+- Name a member of Justice League Dark (comics or screen)
+- Name a Marvel or DC character whose codename starts with "Mister" or "Mr."
+- Name a character from Iron Man: Armored Adventures, The Spectacular Spider-Man, or Marvel's Spider-Man (the PlayStation games)
+
+Sourcing notes for the weekly run: web pages can only be fetched from links that came back in a search, search is capped at 200 calls per turn shared across every research agent (about 25 per agent works), and long Wikipedia pages are cut off at about 100,000 characters per fetch, so read them in parts.
