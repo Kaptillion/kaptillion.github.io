@@ -150,7 +150,7 @@ Titles only, no answers. Before using one, check it isn't already in the `used` 
 
 ## More ideas (added December 2026)
 
-Not yet used as of Dec 29, 2026. Each looked likely to reach 100 answers from fetchable list pages.
+Some of these may have run since they were written down, so check the history first. Each looked likely to reach 100 answers from fetchable list pages.
 
 - Name a Marvel hero who debuted in the Silver Age (1961-1970)
 - Name a writer or artist who has worked on X-Men comics
@@ -169,6 +169,23 @@ Not yet used as of Dec 29, 2026. Each looked likely to reach 100 answers from fe
 - Name a Marvel comic series from the All-New, All-Different Marvel era (2015-2018)
 - Name a Marvel or DC character whose codename starts with the letter K
 - Name a playable character in Marvel Contest of Champions
+- Name a character from X-Men '97 or X-Men: The Animated Series
+- Name a character from What If...? (the animated series)
+- Name a character from Doomsday Clock (comics)
+- Name a comic series Marvel launched in the 1980s
+- Name a comic series DC launched in the 1990s
+- Name a comic written by Grant Morrison
+- Name a comic written by Mark Millar or Warren Ellis
+- Name a Marvel hero who debuted in the 1970s
+- Name a DC character co-created by Gardner Fox
+- Name a Marvel character co-created by Roy Thomas or Gerry Conway
+- Name a Marvel or DC robot or android
+- Name a DC character who can fly (comics or screen)
+- Name a Marvel character with super strength (comics or screen)
+- Name a DC character whose codename includes an animal
+- Name a writer or artist who has worked on Avengers comics
+- Name a writer or artist who has worked on Superman comics
+- Name an actor who has appeared in a Superman film or series
 
 ## Harder than they look
 
@@ -183,3 +200,5 @@ These fell short of 100 sourced answers in December 2026, mostly because the pag
 - Name a character from Iron Man: Armored Adventures, The Spectacular Spider-Man, or Marvel's Spider-Man (the PlayStation games)
 
 Sourcing notes for the weekly run: web pages can only be fetched from links that came back in a search, search is capped at 200 calls per turn shared across every research agent (about 25 per agent works), and long Wikipedia pages are cut off at about 100,000 characters per fetch, so read them in parts.
+
+Better source found in December 2026: the shell can download the full English Wikipedia as parquet files from the Hugging Face dataset `HuggingFaceFW/finewiki` (`data/enwiki/000_00000.parquet` onward, August 2025 text with tables, infoboxes and categories). Keep only the comics-related articles, put them in SQLite, and search them locally. Category tags such as "characters who can teleport" and the creators line in each infobox make trait and co-creator prompts practical, so the list above is less of a barrier than it was. The FiveThirtyEight comic characters table (inside the conda package `r-fivethirtyeight`) gives appearance counts, which help with tiers. Neither covers anything after mid-2025, so look up recent comics, shows and casts on the web as well. Before publishing, run 60 or more likely guesses per prompt through the game's own matching code and check every rejection.
